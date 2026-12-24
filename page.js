@@ -8,7 +8,7 @@
 (function () {
   var CONFIG = {
     logoUrl: "img/logo-gold.png",
-    surveyId: "",
+    surveyUrl: "https://api.genexascaling.com/widget/survey/VgtVksGLW3ZLLC1RaCNh",
     photoUrl: "img/dr-craig.jpg",
     provider: "Dr. Micah Craig",
     providerLine: "Physician trained in regenerative medicine",
@@ -88,7 +88,7 @@
     "#vh-lp .vh-card h2{font-size:32px;font-weight:700;letter-spacing:0;line-height:1.15;color:#111111}",
     "#vh-lp .vh-card>p{margin-top:8px;color:#4a4a4a;font-size:16px}",
     "#vh-lp .vh-plan{margin-top:16px!important;padding-top:14px!important;border-top:1px solid #F5F2EC;font-weight:600;color:#111111!important}",
-    "#vh-lp .vh-survey{margin:-24px -26px -50px}",
+    "#vh-lp .vh-survey{margin:16px -26px -26px;min-height:405px}",
     "#vh-lp .vh-card h2,#vh-lp .vh-card>p{position:relative;z-index:1}",
     "#vh-lp .vh-survey iframe{width:100%;border:0;display:block}",
     "#vh-lp .vh-foot{background:rgba(0,0,0,.28);font-size:13px;color:rgba(255,255,255,.75)}",
@@ -145,11 +145,10 @@
     return [w.slice(0, cut).join(" "), w.slice(cut).join(" ")];
   }
 
-  // Accepts a survey ID, a survey link or the full GHL embed code.
-  function surveyKey(v) {
-    v = String(v || "").trim();
-    var m = v.match(/widget\/survey\/([A-Za-z0-9]+)/) || v.match(/^([A-Za-z0-9]+)$/);
-    return m ? m[1] : "";
+  // Reads the domain and survey ID from the survey link.
+  function readSurvey(v) {
+    var m = String(v || "").match(/(https:\/\/[a-z0-9.-]+)\/widget\/survey\/([A-Za-z0-9]+)/i);
+    return m ? { origin: m[1], id: m[2] } : null;
   }
 
   // GHL wraps custom code in padded, max-width boxes. Clear them so the page runs edge to edge.
@@ -165,6 +164,27 @@
       }
     }
     document.documentElement.style.setProperty("background", "#111111", "important");
+  }
+
+  // The GHL script hides the survey until its own setup finishes, which can take many seconds. Show it once it has loaded.
+  function showSurvey(frame) {
+    var loaded = false, tries = 0;
+    frame.addEventListener("load", function () { loaded = true; });
+    var timer = setInterval(function () {
+      tries++;
+      if (loaded || tries > 16) {
+        if (frame.style.visibility === "hidden" || frame.style.position === "absolute") {
+          frame.style.position = "relative";
+          frame.style.left = "auto";
+          frame.style.opacity = "1";
+          frame.style.visibility = "visible";
+          frame.style.pointerEvents = "auto";
+          frame.style.display = "block";
+        }
+        if (!(parseFloat(frame.style.height) > 200)) frame.style.height = "430px";
+      }
+      if (tries > 80) clearInterval(timer);
+    }, 250);
   }
 
   function mount() {
@@ -184,10 +204,10 @@
       if (/^(utm_[a-z_]+|fbclid|gclid|ttclid)$/.test(k)) pass.set(k, v);
     });
 
-    var id = surveyKey(CONFIG.surveyId);
+    var sv = readSurvey(CONFIG.surveyUrl), id = sv && sv.id;
     var survey = id
-      ? '<div class="vh-survey"><iframe src="https://api.leadconnectorhq.com/widget/survey/' + id + "?" + esc(pass.toString()) +
-        '" style="border:none;width:100%;" scrolling="no" id="' + id + '" title="survey" data-cookie-consent="true" data-cookie-consent-provider="auto"></iframe></div>'
+      ? '<div class="vh-survey"><iframe src="' + sv.origin + '/widget/survey/' + id + "?" + esc(pass.toString()) +
+        '" style="border:none;width:100%;" scrolling="no" id="' + id + '" title="survey" data-cookie-consent="false"></iframe></div>'
       : '<a class="vh-call" href="tel:+1' + CONFIG.phone.replace(/\D/g, "") + '">Call ' + esc(CONFIG.phone) + "</a>";
 
     var html =
@@ -226,8 +246,9 @@
 
     if (id) {
       var s = document.createElement("script");
-      s.src = "https://link.msgsndr.com/js/form_embed.js";
+      s.src = sv.origin + "/js/form_embed.js";
       document.body.appendChild(s);
+      showSurvey(root.querySelector(".vh-survey iframe"));
     }
   }
 

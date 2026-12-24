@@ -7,7 +7,7 @@ GHL Custom JS/HTML element (full-width section, 0 padding):
 <div id="vitale-health-lp"></div><script src="https://defconskylude.github.io/vitale-health/page.js"></script>
 ```
 
-- **Edit:** change `CONFIG` at the top of `page.js` (logo, survey ID, copy), commit, push. Live in about 10 minutes.
+- **Edit:** change `CONFIG` at the top of `page.js` (logo, survey link, copy), commit, push. Live in about 10 minutes.
 - **Version per ad:** `?v=hs` (hip and shoulder, default), `?v=h` (hip), `?v=s` (shoulder), `?v=golf`.
 - **Headline per ad:** `?headline=Not+ready+to+be|the+spectator.` The `|` starts the gold part.
 - **Tracking:** the version (`lp`), UTMs, `fbclid`, `gclid` and `ttclid` are passed to the survey URL. Add a hidden survey field with the query key `lp` to save the version on the lead.
