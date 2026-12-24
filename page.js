@@ -21,6 +21,10 @@
       "Physician-led care in Rockwall",
       "Regular check-ins along the way"
     ],
+    review: {
+      name: "Michael Ross",
+      text: "The new facility down by the harbor is great with lots of new technology and the staff is friendly and knowledgeable the answer all of your questions. I highly recommend talking to them about you can help improve your long-term health."
+    },
     defaultVersion: "hs",
     versions: {
       "hs": {
@@ -83,6 +87,9 @@
     "#vh-lp .vh-doc{display:flex;align-items:center;gap:14px;font-size:15px}",
     "#vh-lp .vh-doc img{width:64px;height:64px;object-fit:cover;border-radius:50%;flex:none}",
     "#vh-lp .vh-doc b{display:block;font-size:16px}",
+    "#vh-lp .vh-rev{margin:24px 0 0;padding:0 0 0 18px;border:0;border-left:3px solid #C9A24A;max-width:34em}",
+    "#vh-lp .vh-rev blockquote{margin:0;padding:0;border:0;background:none;font-family:inherit;font-size:16px;font-style:normal;line-height:1.55;color:rgba(255,255,255,.92);text-align:left}",
+    "#vh-lp .vh-rev figcaption{margin-top:8px;font-family:inherit;font-size:15px;font-weight:700;color:#fff;text-align:left}",
     "#vh-lp a:focus-visible{outline:3px solid #C9A24A;outline-offset:3px}",
     "#vh-lp .vh-card{background:#fff;color:#111;border-radius:20px;padding:30px;box-shadow:0 24px 60px rgba(0,0,0,.4);scroll-margin-top:16px}",
     "#vh-lp .vh-card h2{font-size:32px;font-weight:700;letter-spacing:0;line-height:1.15;color:#111111}",
@@ -99,7 +106,7 @@
     "#vh-lp .vh-main{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:24px}",
     "#vh-lp .vh-copy{display:contents}",
     "#vh-lp .vh-logo{margin:0 auto 18px;max-width:230px}",
-    "#vh-lp .vh-card{order:1;margin-top:24px}#vh-lp ul{order:2;margin:28px 0 24px}#vh-lp .vh-doc{order:3}",
+    "#vh-lp .vh-card{order:1;margin-top:24px}#vh-lp ul{order:2;margin:28px 0 24px}#vh-lp .vh-doc{order:3}#vh-lp .vh-rev{order:4}",
     "#vh-lp h1{font-size:clamp(40px,12.4vw,64px)}",
     "#vh-lp .vh-kick{font-size:15px;text-align:center}#vh-lp .vh-sub{font-size:18px}#vh-lp li{font-size:17px}",
     "#vh-lp .vh-card{padding:24px 20px}",
@@ -219,7 +226,9 @@
       CONFIG.bullets.map(function (b) { return "<li>" + CHECK + "<span>" + esc(b) + "</span></li>"; }).join("") +
       '</ul><div class="vh-doc">' +
       (CONFIG.photoUrl ? '<img src="' + esc(asset(CONFIG.photoUrl)) + '" alt="' + esc(CONFIG.provider) + '">' : "") +
-      "<div><b>" + esc(CONFIG.provider) + "</b>" + esc(CONFIG.providerLine) + "</div></div></section>" +
+      "<div><b>" + esc(CONFIG.provider) + "</b>" + esc(CONFIG.providerLine) + "</div></div>" +
+      (CONFIG.review ? '<figure class="vh-rev"><blockquote>“' + esc(CONFIG.review.text) + "”</blockquote><figcaption>" + esc(CONFIG.review.name) + "</figcaption></figure>" : "") +
+      "</section>" +
       '<section class="vh-card" id="vh-book"><h2>' + esc(CONFIG.cta) + "</h2><p>" + esc(c.card) + "</p>" + survey +
       '<p class="vh-plan">' + esc(CONFIG.plan) + "</p></section></main>" +
       '<footer class="vh-foot"><div class="vh-in">' +
