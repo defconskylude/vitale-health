@@ -12,3 +12,14 @@ GHL Custom JS/HTML element (full-width section, 0 padding):
 - **Headline per ad:** `?headline=Not+ready+to+be|the+spectator.` The `|` starts the gold part.
 - **Tracking:** the version (`lp`), UTMs, `fbclid`, `gclid` and `ttclid` are passed to the survey URL. Add a hidden survey field with the query key `lp` to save the version on the lead.
 - **Preview:** `preview.html`
+
+## Thank-you page
+
+GHL Custom JS/HTML element on the `/ty` page (full-width section, 0 padding):
+```html
+<div id="vitale-health-ty"></div><script src="https://defconskylude.github.io/vitale-health/ty.js"></script>
+```
+
+- **Edit:** change `CONFIG` at the top of `ty.js`, commit, push.
+- **Send leads here:** in the GHL survey's submit settings, redirect to the `/ty` page URL.
+- **Preview:** `ty/`
