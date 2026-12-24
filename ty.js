@@ -7,15 +7,19 @@
 (function () {
   var CONFIG = {
     logoUrl: "img/logo-gold.png",
-    headline: ["Thank you.", "Your request is in."],
-    sub: "We'll contact you within 24 hours to schedule your free consultation.",
+    headline: ["Thank you.", "One step left."],
+    sub: "Your next step is to pick a time on the calendar below for your free consultation at our Rockwall location.",
+    calendarUrl: "https://api.genexascaling.com/widget/booking/xggav80pPkOHcx3acTcE",
+    calendarTitle: "Book Your Free Consultation",
+    calendarSub: "Choose the day and time that works for you. We'll send your reminders by email and text.",
+    calendarHelp: "Can't find a time that works? Call",
     phone: "(214) 423-2323",
     stepsTitle: "What to Expect",
     steps: [
-      ["Consultation Scheduling", "We'll contact you within 24 hours to schedule your initial consultation at your preferred location."],
-      ["Comprehensive Assessment", "During your visit, we'll conduct a thorough health assessment and discuss your goals."],
-      ["Personalized Plan", "We'll create a customized treatment plan tailored to your unique needs and objectives."],
-      ["Begin Your Journey", "Start your treatments with ongoing support from our expert team."]
+      ["Pick Your Time", "Choose a day and time on the calendar above for your free consultation."],
+      ["Watch for Reminders", "You'll get email and text reminders before your visit."],
+      ["Come See Us in Rockwall", "We'll go over your health history and talk about your goals."],
+      ["Go Over Your Options", "Find out if regenerative therapy is right for you, and ask about monthly payments."]
     ],
     reviewsTitle: "What Patients Say",
     reviews: [
@@ -55,6 +59,13 @@
     "#vh-ty .hero p{font-size:19px;color:rgba(255,255,255,.92);max-width:30em;margin:20px auto 0;text-align:center}",
     "#vh-ty .btn{display:inline-block;margin-top:28px;padding:16px 30px;border-radius:12px;background:#C9A24A;color:#111111;font-weight:700;font-size:17px;text-decoration:none}",
     "#vh-ty .beige{background:#F5F2EC}",
+    "#vh-ty .book .in{padding-bottom:48px}",
+    "#vh-ty .book h2{margin-bottom:12px}",
+    "#vh-ty .book p{font-size:18px;color:#4a4a4a;text-align:center;max-width:34em;margin:0 auto}",
+    "#vh-ty .cal{margin:20px 0}",
+    "#vh-ty .cal iframe{display:block;width:100%;min-height:600px;border:0}",
+    "#vh-ty .book .help{font-size:16px;color:#111111}",
+    "#vh-ty .help a{color:#111111;font-weight:700;white-space:nowrap;text-decoration:underline;text-decoration-color:#C9A24A;text-decoration-thickness:2px;text-underline-offset:4px}",
     "#vh-ty ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}",
     "#vh-ty ol li{color:#111111;list-style:none}",
     "#vh-ty .num{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#C9A24A;color:#111111;font-weight:700;font-size:18px;margin-bottom:16px}",
@@ -81,6 +92,7 @@
     "#vh-ty .in{padding:48px 20px}#vh-ty .hero .in{padding-top:28px}",
     "#vh-ty .logo{margin-bottom:28px}",
     "#vh-ty h2{margin-bottom:26px}",
+    "#vh-ty .book .in{padding-left:8px;padding-right:8px}#vh-ty .book h2,#vh-ty .book p{padding-left:12px;padding-right:12px}",
     "#vh-ty ol,#vh-ty .revs,#vh-ty .visit{grid-template-columns:minmax(0,1fr)}",
     "#vh-ty ol li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}",
     "#vh-ty .num{margin:0}",
@@ -107,6 +119,25 @@
     document.documentElement.style.setProperty("background", "#111111", "important");
   }
 
+  // GHL calendar. Passes ad tracking through; form_embed.js sets the height.
+  function loadCalendar(box) {
+    var pass = new URLSearchParams();
+    new URLSearchParams(location.search).forEach(function (v, k) {
+      if (/^(utm_[a-z_]+|fbclid|gclid|ttclid)$/.test(k)) pass.set(k, v);
+    });
+    var q = pass.toString();
+    var f = document.createElement("iframe");
+    f.id = CONFIG.calendarUrl.split("/").pop() + "_1798135394534";
+    f.title = "Book your free consultation";
+    f.setAttribute("allow", "payment");
+    f.setAttribute("scrolling", "no");
+    f.src = CONFIG.calendarUrl + (q ? "?" + q : "");
+    box.appendChild(f);
+    var s = document.createElement("script");
+    s.src = CONFIG.calendarUrl.split("/widget/")[0] + "/js/form_embed.js";
+    document.body.appendChild(s);
+  }
+
   function mount() {
     var host = document.getElementById("vitale-health-ty");
     if (!host || host.querySelector("#vh-ty")) return;
@@ -114,7 +145,9 @@
     var html =
       '<header class="hero"><div class="in"><img class="logo" src="' + BASE + esc(CONFIG.logoUrl) + '" alt="Vitalé Health Clinic">' +
       "<h1>" + esc(CONFIG.headline[0]) + " <span>" + esc(CONFIG.headline[1]) + "</span></h1><p>" + esc(CONFIG.sub) + "</p>" +
-      '<a class="btn" href="tel:+1' + CONFIG.phone.replace(/\D/g, "") + '">Call ' + esc(CONFIG.phone) + "</a></div></header>" +
+      '<a class="btn" href="#vh-book">Pick My Time</a></div></header>' +
+      '<section class="book" id="vh-book"><div class="in"><h2>' + esc(CONFIG.calendarTitle) + "</h2><p>" + esc(CONFIG.calendarSub) + '</p><div class="cal"></div>' +
+      '<p class="help">' + esc(CONFIG.calendarHelp) + ' <a href="tel:+1' + CONFIG.phone.replace(/\D/g, "") + '">' + esc(CONFIG.phone) + "</a>.</p></div></section>" +
       '<section class="beige"><div class="in"><h2>' + esc(CONFIG.stepsTitle) + "</h2><ol>" +
       CONFIG.steps.map(function (s, i) {
         return '<li><div class="num" aria-hidden="true">' + (i + 1) + "</div><div><h3>" + esc(s[0]) + "</h3><p>" + esc(s[1]) + "</p></div></li>";
@@ -149,6 +182,11 @@
     host.innerHTML = "";
     host.appendChild(root);
     fullBleed(host);
+    loadCalendar(root.querySelector(".cal"));
+    root.querySelector(".btn").addEventListener("click", function (e) {
+      e.preventDefault();
+      root.querySelector("#vh-book").scrollIntoView({ behavior: "smooth" });
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();

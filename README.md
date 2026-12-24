@@ -21,6 +21,7 @@ GHL Custom JS/HTML element on the `/ty` page (full-width section, 0 padding):
 ```
 
 - **Edit:** change `CONFIG` at the top of `ty.js`, commit, push.
+- **Calendar:** change `calendarUrl` in `CONFIG`. UTMs and click IDs are passed to it.
 - **Send leads here:** in the GHL survey's submit settings, redirect to the `/ty` page URL.
 - **Preview:** `ty/`
 
