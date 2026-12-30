@@ -19,7 +19,7 @@
     bullets: [
       "Free consultation, no obligation",
       "A custom plan built around your goals",
-      "Physician-led care in Rockwall",
+      "Physician-led care in Rockwall & Highland Park, TX",
       "Regular check-ins along the way"
     ],
     review: {
