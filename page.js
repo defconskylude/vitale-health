@@ -31,7 +31,7 @@
       "hs": {
         headline: "Is regenerative|therapy for you?",
         kicker: "Regenerative Therapy for Hip & Shoulder Pain",
-        sub: "When hip or shoulder pain picks the side, nobody sleeps well. Explore your options with a personal regenerative therapy plan.",
+        sub: "Hip, shoulder, or knee, joint pain has a way of running the day. Explore your options with a personal regenerative therapy plan.",
         card: "Find out if regenerative therapy is right for your hip or shoulder."
       },
       "h": {
