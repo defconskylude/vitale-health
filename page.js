@@ -4,6 +4,7 @@
  *
  * Edit CONFIG, commit and push. GitHub Pages serves the new version within about 10 minutes.
  * Pick a version per ad with ?v=hs, h, s or golf. Set the headline with ?headline=Your+headline
+ * Set the small line above the headline with ?top=Your+line
  */
 (function () {
   var CONFIG = {
@@ -204,6 +205,8 @@
     var c = CONFIG.versions[key];
     var h = splitHeadline(readHeadline(params.get("headline"), c.headline));
 
+    var top = readHeadline(params.get("top"), c.kicker).replace(/[|\n]+/g, " ").replace(/ +/g, " ");
+
     // The page version and ad tracking go to the survey, so GHL can save them on the lead.
     var pass = new URLSearchParams();
     pass.set("lp", key);
@@ -220,7 +223,7 @@
     var html =
       '<main class="vh-in vh-main"><section class="vh-copy">' +
       (CONFIG.logoUrl ? '<img class="vh-logo" src="' + esc(asset(CONFIG.logoUrl)) + '" alt="Vitalé Health Clinic">' : "") +
-      '<p class="vh-kick">' + esc(c.kicker) + "</p>" +
+      '<p class="vh-kick">' + esc(top) + "</p>" +
       '<h1 class="' + (h.join(" ").length > 36 ? "vh-long" : "") + '">' + esc(h[0]) + " <span>" + esc(h[1]) + "</span></h1>" +
       '<p class="vh-sub">' + esc(c.sub) + "</p><ul>" +
       CONFIG.bullets.map(function (b) { return "<li>" + CHECK + "<span>" + esc(b) + "</span></li>"; }).join("") +
