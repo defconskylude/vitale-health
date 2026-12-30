@@ -128,23 +128,45 @@
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  // Decodes %3F, %26 and so on. A stray % (like "100% real") is left alone.
+  function decode(s) {
+    return s.replace(/(%[0-9a-f]{2})+/gi, function (m) {
+      try { return decodeURIComponent(m); } catch (e) { return m; }
+    });
+  }
+
+  // Reads the URL so a plain & or ? inside a value is kept. A new value only starts at & or ? followed by "name=".
+  function readParams() {
+    var url = location.href, out = new URLSearchParams();
+    try {
+      var first = performance.getEntriesByType("navigation")[0].name; // The URL as clicked, before other scripts change it.
+      if (first.split(/[?#]/)[0] === url.split(/[?#]/)[0] && first.indexOf("?") > -1) url = first;
+    } catch (e) {}
+    url = url.split("#")[0];
+    if (url.indexOf("?") < 0) return out;
+    url.slice(url.indexOf("?") + 1).replace(/&amp;/gi, "&").split(/[&?](?=[a-z_][\w.-]*=)/i).forEach(function (part) {
+      var i = part.indexOf("=");
+      if (i > 0) out.append(part.slice(0, i), decode(part.slice(i + 1).replace(/\+/g, " ")).replace(/&+$/, ""));
+    });
+    return out;
+  }
+
   // Turns the URL value into plain text: + and %20 become spaces, even if the ad platform encoded it twice.
   function readHeadline(raw, fallback) {
     var s = String(raw || "");
-    for (var i = 0; i < 2 && /%[0-9a-f]{2}/i.test(s); i++) {
-      try { s = decodeURIComponent(s); } catch (e) { break; }
-    }
+    for (var i = 0; i < 2; i++) s = decode(s);
+    s = s.replace(/&amp;/gi, "&").replace(/&quot;/gi, '"').replace(/&#0*39;|&#x0*27;/gi, "'");
     s = s.replace(/\+/g, " ").replace(/[^\S\n]+/g, " ").replace(/ ?\n+ ?/g, "\n").trim();
     if (!/[^\s|.,!?-]/.test(s) || /[{}]/.test(s)) return fallback;
     if (s.length > 110) s = s.slice(0, 110).replace(/\s+\S*$/, "");
     return s;
   }
 
-  // First part is white, second part is gold. A | or line break picks the split; otherwise it's at the first comma, or near the middle.
+  // First part is white, second part is gold. A | or line break picks the split; otherwise it's at the first punctuation mark, or near the middle.
   function splitHeadline(s) {
     var m = s.match(/^([^|\n]+)[|\n]([\s\S]+)$/);
     if (m) return [m[1].trim(), m[2].replace(/[|\n]+/g, " ").trim()];
-    m = s.match(/^([^,.;:]{8,}[,.;:]) (.{4,})$/);
+    m = s.match(/^([^,.;:?!]{8,}[,.;:?!]) (.{4,})$/);
     if (m) return [m[1], m[2]];
     var w = s.replace(/[|\n]+/g, " ").trim().split(" "), cut = 1;
     for (var i = 1; i < w.length; i++) {
@@ -199,7 +221,7 @@
     var host = document.getElementById("vitale-health-lp");
     if (!host || host.querySelector("#vh-lp")) return;
 
-    var params = new URLSearchParams(location.search);
+    var params = readParams();
     var asked = (params.get("v") || "").toLowerCase();
     var key = Object.prototype.hasOwnProperty.call(CONFIG.versions, asked) ? asked : CONFIG.defaultVersion;
     var c = CONFIG.versions[key];

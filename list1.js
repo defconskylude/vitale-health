@@ -162,12 +162,34 @@
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  // Decodes %3F, %26 and so on. A stray % (like "100% real") is left alone.
+  function decode(s) {
+    return s.replace(/(%[0-9a-f]{2})+/gi, function (m) {
+      try { return decodeURIComponent(m); } catch (e) { return m; }
+    });
+  }
+
+  // Reads the URL so a plain & or ? inside a value is kept. A new value only starts at & or ? followed by "name=".
+  function readParams() {
+    var url = location.href, out = new URLSearchParams();
+    try {
+      var first = performance.getEntriesByType("navigation")[0].name; // The URL as clicked, before other scripts change it.
+      if (first.split(/[?#]/)[0] === url.split(/[?#]/)[0] && first.indexOf("?") > -1) url = first;
+    } catch (e) {}
+    url = url.split("#")[0];
+    if (url.indexOf("?") < 0) return out;
+    url.slice(url.indexOf("?") + 1).replace(/&amp;/gi, "&").split(/[&?](?=[a-z_][\w.-]*=)/i).forEach(function (part) {
+      var i = part.indexOf("=");
+      if (i > 0) out.append(part.slice(0, i), decode(part.slice(i + 1).replace(/\+/g, " ")).replace(/&+$/, ""));
+    });
+    return out;
+  }
+
   // Turns the URL value into plain text: + and %20 become spaces, even if the ad platform encoded it twice.
   function readHeadline(raw) {
     var s = String(raw || "");
-    for (var i = 0; i < 2 && /%[0-9a-f]{2}/i.test(s); i++) {
-      try { s = decodeURIComponent(s); } catch (e) { break; }
-    }
+    for (var i = 0; i < 2; i++) s = decode(s);
+    s = s.replace(/&amp;/gi, "&").replace(/&quot;/gi, '"').replace(/&#0*39;|&#x0*27;/gi, "'");
     s = s.replace(/\+/g, " ").replace(/[^\S\n]+/g, " ").replace(/ ?\n+ ?/g, "\n").trim();
     if (!/[^\s|.,!?-]/.test(s) || /\{\{|\}\}/.test(s)) return CONFIG.defaultHeadline;
     if (s.length > 110) s = s.slice(0, 110).replace(/\s+\S*$/, "");
@@ -250,7 +272,7 @@
   function mount() {
     var host = document.getElementById("vitale-health-list1");
     if (!host || host.querySelector("#vh-li")) return;
-    var params = new URLSearchParams(location.search);
+    var params = readParams();
 
     var map = {
       BASE: BASE,
