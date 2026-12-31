@@ -8,7 +8,7 @@ GHL Custom JS/HTML element (full-width section, 0 padding):
 ```
 
 - **Edit:** change `CONFIG` at the top of `page.js` (logo, survey link, copy), commit, push. Live in about 10 minutes.
-- **Version per ad:** `?v=hs` (hip and shoulder, default), `?v=h` (hip), `?v=s` (shoulder), `?v=golf`.
+- **Version per ad:** no `?v=` shows the general version. `?v=hs` (hip and shoulder), `?v=h` (hip), `?v=s` (shoulder), `?v=golf`.
 - **Headline per ad:** `?headline=Not+ready+to+be|the+spectator.` The `|` starts the gold part.
 - **Top line per ad:** `?top=Regenerative+Therapy+for+Knee+Pain` replaces the small line above the headline. `?` and `&` can be typed as is. Write `%23` for `#`. Empty or missing shows the version's default.
 - **Tracking:** the version (`lp`), UTMs, `fbclid`, `gclid` and `ttclid` are passed to the survey URL. Add a hidden survey field with the query key `lp` to save the version on the lead.

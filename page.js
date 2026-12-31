@@ -3,7 +3,7 @@
  *   <div id="vitale-health-lp"></div><script src="https://defconskylude.github.io/vitale-health/page.js"></script>
  *
  * Edit CONFIG, commit and push. GitHub Pages serves the new version within about 10 minutes.
- * Pick a version per ad with ?v=hs, h, s or golf. Set the headline with ?headline=Your+headline
+ * Pick a version per ad with ?v=hs, h, s or golf (no v = the general version). Set the headline with ?headline=Your+headline
  * Set the small line above the headline with ?top=Your+line
  */
 (function () {
@@ -26,8 +26,14 @@
       name: "Michael Ross",
       text: "The new facility down by the harbor is great with lots of new technology and the staff is friendly and knowledgeable the answer all of your questions. I highly recommend talking to them about you can help improve your long-term health."
     },
-    defaultVersion: "hs",
+    defaultVersion: "all",
     versions: {
+      "all": {
+        headline: "Is regenerative|therapy for you?",
+        kicker: "Explore Regenerative Therapy With Us",
+        sub: "Whether it's for you or someone you love, get your questions answered and explore your options with a personal regenerative therapy plan.",
+        card: "Find out if regenerative therapy may be a fit."
+      },
       "hs": {
         headline: "Is regenerative|therapy for you?",
         kicker: "Regenerative Therapy for Hip & Shoulder Pain",
